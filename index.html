@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benjamin Parsley</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-copper hero-picture-ring hero-text-style sidebar-style animation-timing-debug">
+  <div class="site-sky" aria-hidden="true">
+    <canvas id="skyBackground" class="sky-canvas"></canvas>
+  </div>
+
+  <nav class="side-nav" aria-label="Primary navigation">
+    <ul class="side-nav-links">
+      <span class="side-nav-pip" aria-hidden="true"></span>
+      <li><a href="#hero" class="side-nav-link side-nav-link--home side-nav-link--active">Me</a></li>
+      <li><a href="#skills" class="side-nav-link">Skills</a></li>
+      <li><a href="#experience" class="side-nav-link">Experience</a></li>
+      <li><a href="#projects" class="side-nav-link">Projects</a></li>
+      <li><a href="#education" class="side-nav-link">Education</a></li>
+      <li><a href="#contact" class="side-nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <aside class="animation-timing-panel" aria-label="Animation timing debug panel">
+    <h2 class="animation-timing-panel-title">Animation Progress</h2>
+
+    <div class="animation-timing-item">
+      <span class="animation-timing-label">1. Hero Picture</span>
+      <div class="animation-timing-track" aria-hidden="true">
+        <span class="animation-timing-fill animation-timing-fill--hero-picture"></span>
+      </div>
+    </div>
+
+    <div class="animation-timing-item">
+      <span class="animation-timing-label">2. Hero Text</span>
+      <div class="animation-timing-track" aria-hidden="true">
+        <span class="animation-timing-fill animation-timing-fill--hero-text"></span>
+      </div>
+    </div>
+
+    <div class="animation-timing-item">
+      <span class="animation-timing-label">3. Sidebar</span>
+      <div class="animation-timing-track" aria-hidden="true">
+        <span class="animation-timing-fill animation-timing-fill--sidebar"></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="hero-section-shell">
+    <main id="hero" class="hero-section" aria-label="Hero section">
+      <section class="hero-picture" aria-label="Hero picture">
+        <div class="hero-picture-frame">
+          <img src="me.png" alt="Portrait of Benjamin Parsley" class="hero-picture-image" />
+        </div>
+      </section>
+
+      <section class="hero-text" aria-label="Hero text">
+        <h1 class="hero-text-heading">
+          <span class="hero-text-intro">Hello, my name is</span>
+          <span class="hero-text-name">Benjamin!</span>
+        </h1>
+        <p class="hero-text-subtext">
+          Agentically-minded and ready to make a <span id="heroSplashEntry" class="hero-splash-entry">splash</span>
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <section id="skills" class="skills" aria-label="Skills section">
+    <div class="skills-inner">
+      <h2>Skills</h2>
+
+      <div class="skill-group">
+        <h3 class="skill-group-title">
+          Front End Web Development
+          <span class="skill-group-rating skill-group-rating--high">Skilled Development</span>
+        </h3>
+        <div class="skill-tile-grid">
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/html5" alt="HTML5" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">HTML5</span>
+              <span class="skill-tile-dates">Jan 2018 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--high" style="--skill-rating: 1" aria-label="HTML5 experience: high"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/css/1572B6" alt="CSS3" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">CSS3</span>
+              <span class="skill-tile-dates">Jan 2018 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--high" style="--skill-rating: 0.95" aria-label="CSS3 experience: high"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/javascript" alt="JavaScript" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">JavaScript</span>
+              <span class="skill-tile-dates">Jun 2019 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--high" style="--skill-rating: 0.88" aria-label="JavaScript experience: high"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/threedotjs" alt="Three.js" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">Three.js</span>
+              <span class="skill-tile-dates">Mar 2023 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--low" style="--skill-rating: 0.35" aria-label="Three.js experience: low"></span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3 class="skill-group-title">
+          AI Tools &amp; Platforms
+          <span class="skill-group-rating skill-group-rating--medium">Strong Working Knowledge</span>
+        </h3>
+        <div class="skill-tile-grid">
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/googlegemini" alt="Gemini" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">Gemini (Model 3.1 Pro)</span>
+              <span class="skill-tile-dates">December 2024 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--high" style="--skill-rating: 1" aria-label="Gemini experience: high"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/googlegemini" alt="Gemini Deep Research" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">Gemini Deep Research</span>
+              <span class="skill-tile-dates">December 2024 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--high" style="--skill-rating: 0.8" aria-label="Gemini Deep Research experience: high"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/notebooklm" alt="NotebookLM" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">NotebookLM</span>
+              <span class="skill-tile-dates">Jan 2025 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--high" style="--skill-rating: 0.85" aria-label="NotebookLM experience: high"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/google/4285F4" alt="Google Labs" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">Google Labs</span>
+              <span class="skill-tile-dates">Jan 2024 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--high" style="--skill-rating: 0.82" aria-label="Google Labs experience: high"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/suno" alt="Suno" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">Suno</span>
+              <span class="skill-tile-dates">Jan 2024 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--low" style="--skill-rating: 0.38" aria-label="Suno experience: low"></span>
+          </div>
+
+          <div class="skill-tile">
+            <img class="skill-tile-logo" src="https://cdn.simpleicons.org/elevenlabs" alt="ElevenLabs" loading="lazy" />
+            <div class="skill-tile-info">
+              <span class="skill-tile-name">11 Labs</span>
+              <span class="skill-tile-dates">Aug 2023 &ndash; Present</span>
+            </div>
+            <span class="skill-tile-rating skill-tile-rating--medium" style="--skill-rating: 0.56" aria-label="11 Labs experience: medium"></span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" class="content-section section-experience" aria-label="Experience section">
+    <div class="section-inner">
+      <h2>Experience</h2>
+      <div class="experience-list" aria-label="Experience timeline cards">
+        <article class="experience-card" aria-label="Experience card one">
+          <div class="experience-head">
+            <div class="experience-logo" aria-hidden="true">AL</div>
+            <div class="experience-meta">
+              <h3>Frontend Engineer (Sample)</h3>
+              <p class="experience-location">ArcLight Digital, Manchester, UK</p>
+              <p class="experience-duration">Mar 2024 - Present</p>
+            </div>
+          </div>
+          <ul class="experience-duties" aria-label="Sample duties list one">
+            <li>Built reusable interface components to speed up feature delivery across multiple product pages.</li>
+            <li>Improved loading performance by reducing render-blocking assets and refining image strategy.</li>
+            <li>Worked with design to apply a consistent spacing and typography system across key journeys.</li>
+            <li>Supported accessibility improvements for keyboard flow, focus states, and semantic structure.</li>
+            <li>Partnered with backend engineers to integrate API data with clear loading and error states.</li>
+          </ul>
+        </article>
+
+        <article class="experience-card" aria-label="Experience card two">
+          <div class="experience-head">
+            <div class="experience-logo" aria-hidden="true">NV</div>
+            <div class="experience-meta">
+              <h3>Web Developer (Sample)</h3>
+              <p class="experience-location">Northvale Studio, Leeds, UK</p>
+              <p class="experience-duration">Jul 2022 - Feb 2024</p>
+            </div>
+          </div>
+          <ul class="experience-duties" aria-label="Sample duties list two">
+            <li>Delivered responsive marketing and product pages for small business and startup clients.</li>
+            <li>Converted design files into production-ready front-end builds with reusable utility classes.</li>
+            <li>Set up lightweight analytics tracking to improve visibility of form and CTA conversion flows.</li>
+            <li>Maintained content update workflows so non-technical teammates could publish faster.</li>
+            <li>Reviewed pull requests and documented coding standards to keep quality consistent.</li>
+          </ul>
+        </article>
+
+        <article class="experience-card" aria-label="Experience card three">
+          <div class="experience-head">
+            <div class="experience-logo" aria-hidden="true">ST</div>
+            <div class="experience-meta">
+              <h3>Junior Software Engineer (Sample)</h3>
+              <p class="experience-location">Signal Track Labs, Remote</p>
+              <p class="experience-duration">Sep 2020 - Jun 2022</p>
+            </div>
+          </div>
+          <ul class="experience-duties" aria-label="Sample duties list three">
+            <li>Implemented dashboard enhancements for internal operations and reporting use cases.</li>
+            <li>Wrote and maintained API endpoints for account settings and user notification controls.</li>
+            <li>Fixed production issues by tracing logs and reproducing edge-case behavior locally.</li>
+            <li>Created basic automated tests to reduce regressions in high-traffic user flows.</li>
+            <li>Collaborated in sprint planning and task estimation with product and engineering leads.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <section id="projects" class="content-section section-projects" aria-label="Projects section">
+    <div class="section-inner">
+      <div class="projects-title-row">
+        <h2>Projects</h2>
+        <div class="project-sync-indicator" aria-label="Project sync status">
+          <span class="project-sync-spinner" aria-hidden="true"></span>
+          <span>This is actively updated based on current projects.</span>
+        </div>
+      </div>
+      <p class="content-lead">A mix of shipped experiments, practical tools, and longer product builds focused on usability and clean engineering.</p>
+      <div class="project-card-grid">
+
+        <article class="project-card">
+          <img class="project-card-img project-card-img--gemini-main" src="Project-GeminiFoldersExample.png" alt="Gemini Folders and Protected Files example view" loading="lazy" />
+          <div class="project-card-body">
+            <h3>Gemini Folders &amp; Protected Files (WIP)</h3>
+            <p>A browser extension that brings folder organisation to Gemini chats. Create nested folders, drag-and-drop chats between them, assign emoji labels via a searchable picker, and protect pinned chats from accidental deletion &mdash; all without breaking Gemini&rsquo;s native sidebar behaviour.</p>
+            <a class="project-card-link" href="https://github.com/BenParsley/Gemini-Folders-and-Protected-Chats" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-card-img" src="https://picsum.photos/seed/dietary-app-project/800/480" alt="Dietary App project placeholder" loading="lazy" />
+          <div class="project-card-body">
+            <h3>Dietary App</h3>
+            <p>A personal nutrition tracker that lets users log meals, monitor macros, and visualise dietary habits over time. Focused on a clean, low-friction daily logging experience.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-card-img" src="https://picsum.photos/seed/spanish-study-tool/800/480" alt="Spanish Study Tool project placeholder" loading="lazy" />
+          <div class="project-card-body">
+            <h3>Spanish Study Tool</h3>
+            <p>A vocabulary and grammar practice app for Spanish learners. Uses spaced repetition and contextual sentence prompts to reinforce retention across difficulty levels.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-card-img" src="Project-WhatIsCryptography.png" alt="What is Cryptography project" loading="lazy" />
+          <div class="project-card-body">
+            <h3>What is Cryptography?</h3>
+            <p>An interactive explainer exploring the fundamentals of cryptography &mdash; from Caesar ciphers to modern public-key encryption. Built as an accessible educational tool for beginners.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section id="education" class="content-section section-education" aria-label="Education section">
+    <div class="section-inner">
+      <h2>Education</h2>
+      <div class="experience-list" aria-label="Education timeline cards">
+        <article class="experience-card" aria-label="University education card">
+          <div class="experience-head">
+            <div class="experience-logo" aria-hidden="true">UNI</div>
+            <div class="experience-meta">
+              <h3>BSc (Hons) Computer Science</h3>
+              <p class="experience-location">University of Hertfordshire, UK</p>
+              <p class="experience-duration">Sep 2018 – Jul 2022</p>
+            </div>
+          </div>
+          <ul class="experience-duties" aria-label="University highlights list">
+            <li>Graduated with Upper Second Class Honours (2:1) and a final year project distinction.</li>
+            <li> As a computer science student at the University of Hertfordshire, I completed a comprehensive and well-rounded degree program that provided me with a solid foundation in computer science. Throughout the program, I took a variety of modules covering Database Concepts, Operating Systems and Networks, The C Family, Algorithms and Data Structures, and more.
+
+            In my final year, I had the opportunity to work on a challenging project based on Cryptography in Modern Computing. This project allowed me to apply the skills and knowledge I had acquired throughout my degree to a real-world problem. The project was both demanding and rewarding, and I am proud to have developed a novel solution to a complex problem.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="content-section section-contact" aria-label="Contact section">
+    <div class="section-inner">
+      <div class="contact-intro">
+        <h2>Contact</h2>
+        <p>Reach out for projects, collaborations, and opportunities.</p>
+      </div>
+      <div class="contact-list" aria-label="Contact methods">
+        <a href="https://www.linkedin.com/in/benjamin-parsley/" class="contact-item" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer">
+          <span class="contact-item-title">LinkedIn</span>
+          <span class="contact-item-meta">Professional profile</span>
+        </a>
+
+        <a href="https://github.com/BenParsley" class="contact-item" aria-label="GitHub profile" target="_blank" rel="noopener noreferrer">
+          <span class="contact-item-title">GitHub</span>
+          <span class="contact-item-meta">Code and repositories</span>
+        </a>
+
+        <a href="https://discord.com/users/its_benji" class="contact-item" aria-label="Discord profile" target="_blank" rel="noopener noreferrer">
+          <span class="contact-item-title">Discord</span>
+          <span class="contact-item-meta">Direct community chat</span>
+        </a>
+
+        <a href="mailto:ben.parsley1@hotmail.com" class="contact-item" aria-label="Email: ben.parsley1@hotmail.com">
+          <span class="contact-item-title">Email</span>
+          <span class="contact-item-meta">ben.parsley1@hotmail.com</span>
+        </a>
+
+        <a href="#" class="contact-item contact-item--disabled" aria-label="WhatsApp unavailable" title="WhatsApp unavailable" aria-disabled="true">
+          <span class="contact-item-title">WhatsApp</span>
+          <span class="contact-item-meta">Currently unavailable</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
