@@ -239,8 +239,9 @@ window.addEventListener("DOMContentLoaded", () => {
 	const ACTIVATION_EPSILON_PX = 1;
 	const NAV_LINE_EXTEND_TOP_PX = getRootNumber("--nav-line-extend-top", 12);
 	const NAV_LINE_EXTEND_BOTTOM_PX = getRootNumber("--nav-line-extend-bottom", 12);
-	const CENTER_ALIGNED_SECTIONS = new Set(["about", "contact"]);
-	const TOP_GAP_SECTIONS = new Set(["experience", "projects", "education"]);
+	const NAV_ACTIVE_BAND_RATIO = 0.42;
+	const CENTER_ALIGNED_SECTIONS = new Set(["about", "experience", "projects", "contact"]);
+	const TOP_GAP_SECTIONS = new Set(["education"]);
 
 	const triggerSplashRipple = () => {
 		if (!heroSplashEntry) {
@@ -291,7 +292,20 @@ window.addEventListener("DOMContentLoaded", () => {
 	};
 
 	const getSectionTop = (section) => {
-		return window.scrollY + section.getBoundingClientRect().top;
+		const frame = getSectionFrame(section);
+		return window.scrollY + frame.getBoundingClientRect().top;
+	};
+
+	const getSectionFrame = (section) => {
+		if (!section) {
+			return null;
+		}
+
+		if (section.classList.contains("content-section")) {
+			return section.querySelector(".section-inner") ?? section;
+		}
+
+		return section;
 	};
 
 	const getMaxScrollY = () => {
@@ -299,8 +313,9 @@ window.addEventListener("DOMContentLoaded", () => {
 	};
 
 	const getAnchorScrollPosition = (anchor, type) => {
-		const sectionTop = getSectionTop(anchor.section);
-		const sectionHeight = anchor.section.getBoundingClientRect().height;
+		const sectionFrame = getSectionFrame(anchor.section) ?? anchor.section;
+		const sectionTop = window.scrollY + sectionFrame.getBoundingClientRect().top;
+		const sectionHeight = sectionFrame.getBoundingClientRect().height;
 		const sectionCenter = sectionTop + (sectionHeight / 2);
 
 		if (anchor.id === "hero") {
@@ -413,9 +428,7 @@ window.addEventListener("DOMContentLoaded", () => {
 		}
 
 		const { progress, activeIndex } = getNavProgress();
-		navAnchors.forEach((anchor, index) => {
-			anchor.link.classList.toggle("side-nav-link--active", activeIndex !== null && index === activeIndex);
-		});
+		let pipDrivenActiveIndex = activeIndex;
 
 		if (navPip) {
 			const navList = navPip.closest(".side-nav-links");
@@ -444,8 +457,29 @@ window.addEventListener("DOMContentLoaded", () => {
 				const upperY = markerPositions[upperIndex];
 				const pipY = lowerY + ((upperY - lowerY) * blend);
 				navPip.style.top = `${pipY}px`;
+
+				for (let i = 0; i < markerPositions.length; i += 1) {
+					const previousMid = i === 0
+						? markerPositions[i] - ((markerPositions.length > 1 ? markerPositions[i + 1] - markerPositions[i] : 0) / 2)
+						: (markerPositions[i - 1] + markerPositions[i]) / 2;
+					const nextMid = i === markerPositions.length - 1
+						? markerPositions[i] + ((markerPositions.length > 1 ? markerPositions[i] - markerPositions[i - 1] : 0) / 2)
+						: (markerPositions[i] + markerPositions[i + 1]) / 2;
+					const halfAvailableBand = Math.max(0, Math.min(markerPositions[i] - previousMid, nextMid - markerPositions[i]));
+					const halfActiveBand = halfAvailableBand * NAV_ACTIVE_BAND_RATIO;
+					const bandTop = markerPositions[i] - halfActiveBand;
+					const bandBottom = markerPositions[i] + halfActiveBand;
+					if (pipY >= bandTop && pipY < bandBottom) {
+						pipDrivenActiveIndex = i;
+						break;
+					}
+				}
 			}
 		}
+
+		navAnchors.forEach((anchor, index) => {
+			anchor.link.classList.toggle("side-nav-link--active", pipDrivenActiveIndex !== null && index === pipDrivenActiveIndex);
+		});
 	};
 
 	const smoothScrollToSection = (section) => {
@@ -543,11 +577,412 @@ window.addEventListener("DOMContentLoaded", () => {
 	}
 
 	if (techStackItems.length > 0) {
+		const tooltip = document.createElement("div");
+		tooltip.className = "tech-stack-global-tooltip";
+		document.body.appendChild(tooltip);
+
+		const TOOLTIP_GAP_PX = 8;
+		const TOOLTIP_VIEWPORT_PADDING_PX = 8;
+		let activeTechItem = null;
+
+		const getTechLabelText = (item) => {
+			const label = item.querySelector(".tech-stack-label");
+			if (label && label.textContent) {
+				return label.textContent.trim();
+			}
+
+			const logo = item.querySelector(".tech-stack-logo");
+			const altText = logo instanceof HTMLImageElement ? logo.alt : "";
+			return (altText || "").trim();
+		};
+
+		const positionTooltipForItem = (item) => {
+			const logo = item.querySelector(".tech-stack-logo");
+			if (!(logo instanceof HTMLElement)) {
+				return;
+			}
+
+			tooltip.classList.add("is-visible");
+			const rect = logo.getBoundingClientRect();
+			const tooltipRect = tooltip.getBoundingClientRect();
+			const centeredX = rect.left + (rect.width * 0.5) - (tooltipRect.width * 0.5);
+			const minX = TOOLTIP_VIEWPORT_PADDING_PX;
+			const maxX = window.innerWidth - tooltipRect.width - TOOLTIP_VIEWPORT_PADDING_PX;
+			const clampedX = clamp(centeredX, minX, Math.max(minX, maxX));
+
+			const preferredY = rect.top - tooltipRect.height - TOOLTIP_GAP_PX;
+			const clampedY = Math.max(TOOLTIP_VIEWPORT_PADDING_PX, preferredY);
+
+			tooltip.style.left = `${Math.round(clampedX)}px`;
+			tooltip.style.top = `${Math.round(clampedY)}px`;
+		};
+
+		const showTooltip = (item) => {
+			const text = getTechLabelText(item);
+			if (!text) {
+				return;
+			}
+
+			activeTechItem = item;
+			tooltip.textContent = text;
+			positionTooltipForItem(item);
+		};
+
+		const hideTooltip = () => {
+			activeTechItem = null;
+			tooltip.classList.remove("is-visible");
+		};
+
+		const updateTooltipPosition = () => {
+			if (!activeTechItem) {
+				return;
+			}
+
+			positionTooltipForItem(activeTechItem);
+		};
+
 		techStackItems.forEach((item) => {
 			if (!item.hasAttribute("tabindex")) {
 				item.setAttribute("tabindex", "0");
 			}
+
+			item.addEventListener("mouseenter", () => {
+				showTooltip(item);
+			});
+
+			item.addEventListener("mouseleave", () => {
+				hideTooltip();
+			});
+
+			item.addEventListener("focus", () => {
+				showTooltip(item);
+			});
+
+			item.addEventListener("blur", () => {
+				hideTooltip();
+			});
 		});
+
+		window.addEventListener("scroll", updateTooltipPosition, { passive: true });
+		window.addEventListener("resize", updateTooltipPosition);
+	}
+
+	const projectImageModal = document.getElementById("projectImageModal");
+	const modalStage = projectImageModal?.querySelector(".project-image-modal-stage");
+	const modalCloseButton = projectImageModal?.querySelector(".project-image-modal-close");
+	const modalPrevButton = projectImageModal?.querySelector(".project-image-modal-nav--prev");
+	const modalNextButton = projectImageModal?.querySelector(".project-image-modal-nav--next");
+	const modalCounter = projectImageModal?.querySelector(".project-image-modal-counter");
+	const projectCarouselViewport = document.getElementById("projectCarouselViewport");
+	const projectCarouselTrack = document.getElementById("projectCarouselTrack");
+	const carouselPrevButton = document.querySelector(".project-carousel-control--prev");
+	const carouselNextButton = document.querySelector(".project-carousel-control--next");
+	const projectCards = Array.from(projectCarouselTrack?.querySelectorAll(".project-card") ?? []);
+
+	const isModalReady = projectImageModal instanceof HTMLElement && modalStage instanceof HTMLElement;
+	const isCarouselReady = projectCarouselViewport instanceof HTMLElement && projectCarouselTrack instanceof HTMLElement && projectCards.length > 0;
+	const enabledProjectCards = projectCards.filter((card) => {
+		const image = card.querySelector(".project-card-img");
+		return image instanceof HTMLImageElement && image.dataset.fullscreenEnabled === "true";
+	});
+	let currentProjectIndex = projectCards.length > 0 ? Math.floor(projectCards.length / 2) : 0;
+	let activeModalCardIndex = -1;
+	let touchStartX = null;
+	let modalState = "closed";
+
+	const wrapIndex = (index, total) => {
+		if (total <= 0) {
+			return 0;
+		}
+
+		return ((index % total) + total) % total;
+	};
+
+	const getCardOffset = (index, activeIndex, total) => {
+		let offset = index - activeIndex;
+		if (offset > total / 2) {
+			offset -= total;
+		} else if (offset < -(total / 2)) {
+			offset += total;
+		}
+
+		return offset;
+	};
+
+	const updateProjectCardDepth = () => {
+		if (!isCarouselReady || projectCards.length === 0) {
+			return;
+		}
+
+		const total = projectCards.length;
+		projectCards.forEach((card, index) => {
+			const offset = getCardOffset(index, currentProjectIndex, total);
+			const absOffset = Math.abs(offset);
+
+			card.style.setProperty("--carousel-offset", String(offset));
+			card.style.setProperty("--carousel-offset-abs", String(Math.min(absOffset, 2)));
+			card.style.setProperty("--carousel-z", String(200 - Math.round(absOffset * 90)));
+			card.classList.toggle("is-active", offset === 0);
+			card.setAttribute("aria-hidden", "false");
+		});
+	};
+
+	const stepCarousel = (direction) => {
+		if (!isCarouselReady || projectCards.length === 0) {
+			return;
+		}
+
+		currentProjectIndex = wrapIndex(currentProjectIndex + direction, projectCards.length);
+		updateProjectCardDepth();
+	};
+
+	const focusCardByIndex = (index) => {
+		if (!isCarouselReady || projectCards.length === 0) {
+			return;
+		}
+
+		currentProjectIndex = wrapIndex(index, projectCards.length);
+		updateProjectCardDepth();
+	};
+
+	const updateModalControls = () => {
+		const total = enabledProjectCards.length;
+		const isSingle = total <= 1;
+
+		if (modalPrevButton instanceof HTMLButtonElement) {
+			modalPrevButton.disabled = isSingle;
+		}
+
+		if (modalNextButton instanceof HTMLButtonElement) {
+			modalNextButton.disabled = isSingle;
+		}
+
+		if (modalCounter instanceof HTMLElement) {
+			modalCounter.textContent = total > 0 ? `${activeModalCardIndex + 1} / ${total}` : "";
+		}
+	};
+
+	const renderModalCard = (nextIndex) => {
+		if (!isModalReady || enabledProjectCards.length === 0) {
+			return;
+		}
+
+		const total = enabledProjectCards.length;
+		activeModalCardIndex = ((nextIndex % total) + total) % total;
+		const sourceCard = enabledProjectCards[activeModalCardIndex];
+		const modalCard = sourceCard.cloneNode(true);
+		if (modalCard instanceof HTMLElement) {
+			modalCard.classList.remove("project-card--fullscreen-enabled", "is-active");
+			modalCard.classList.add("project-card--modal");
+			modalCard.removeAttribute("tabindex");
+			modalCard.removeAttribute("role");
+			modalCard.removeAttribute("aria-label");
+			modalCard.querySelectorAll(".project-card-img").forEach((imageElement) => {
+				if (imageElement instanceof HTMLElement) {
+					imageElement.removeAttribute("data-fullscreen-enabled");
+					imageElement.removeAttribute("data-gallery-images");
+				}
+			});
+			modalStage.replaceChildren(modalCard);
+		}
+
+		updateModalControls();
+	};
+
+	const openProjectImageModal = (card) => {
+		if (!isModalReady || !(card instanceof HTMLElement) || modalState !== "closed") {
+			return;
+		}
+
+		const initialIndex = enabledProjectCards.indexOf(card);
+		if (initialIndex < 0) {
+			return;
+		}
+
+		renderModalCard(initialIndex);
+		projectImageModal.classList.remove("is-closing");
+		projectImageModal.classList.add("is-open");
+		projectImageModal.setAttribute("aria-hidden", "false");
+		document.body.style.overflow = "hidden";
+		modalState = "open";
+	};
+
+	const closeProjectImageModal = () => {
+		if (!isModalReady || modalState !== "open") {
+			return;
+		}
+
+		modalState = "closing";
+		projectImageModal.classList.remove("is-open");
+		projectImageModal.classList.add("is-closing");
+	};
+
+	const finalizeModalClose = () => {
+		if (!isModalReady) {
+			return;
+		}
+
+		projectImageModal.classList.remove("is-closing");
+		projectImageModal.setAttribute("aria-hidden", "true");
+		document.body.style.overflow = "";
+		activeModalCardIndex = -1;
+		touchStartX = null;
+		updateModalControls();
+		modalStage.replaceChildren();
+		modalState = "closed";
+	};
+
+	const showPreviousModalImage = () => {
+		renderModalCard(activeModalCardIndex - 1);
+	};
+
+	const showNextModalImage = () => {
+		renderModalCard(activeModalCardIndex + 1);
+	};
+
+	if (isModalReady) {
+		enabledProjectCards.forEach((card) => {
+			const cardImage = card.querySelector(".project-card-img");
+			if (!(cardImage instanceof HTMLImageElement)) {
+				return;
+			}
+
+			card.classList.add("project-card--fullscreen-enabled");
+			card.setAttribute("tabindex", "0");
+			card.setAttribute("role", "button");
+			card.setAttribute("aria-label", `${cardImage.alt || "Project card"} (open fullscreen)`);
+
+			card.addEventListener("click", (event) => {
+				if (event.target instanceof Element && event.target.closest("a")) {
+					return;
+				}
+
+				const cardIndex = projectCards.indexOf(card);
+				if (cardIndex !== currentProjectIndex) {
+					focusCardByIndex(cardIndex);
+					return;
+				}
+
+				openProjectImageModal(card);
+			});
+
+			card.addEventListener("keydown", (event) => {
+				if (event.key === "Enter" || event.key === " ") {
+					event.preventDefault();
+					const cardIndex = projectCards.indexOf(card);
+					if (cardIndex !== currentProjectIndex) {
+						focusCardByIndex(cardIndex);
+						return;
+					}
+
+					openProjectImageModal(card);
+				}
+			});
+		});
+
+		modalCloseButton?.addEventListener("click", closeProjectImageModal);
+		modalPrevButton?.addEventListener("click", showPreviousModalImage);
+		modalNextButton?.addEventListener("click", showNextModalImage);
+
+		projectImageModal.addEventListener("click", (event) => {
+			if (event.target === projectImageModal) {
+				closeProjectImageModal();
+			}
+		});
+
+		projectImageModal.addEventListener("animationend", (event) => {
+			if (event.target !== projectImageModal || event.animationName !== "project-modal-fade-out") {
+				return;
+			}
+
+			if (modalState === "closing") {
+				finalizeModalClose();
+			}
+		});
+
+		modalStage.addEventListener("pointerdown", (event) => {
+			touchStartX = event.clientX;
+		});
+
+		modalStage.addEventListener("pointerup", (event) => {
+			if (touchStartX === null) {
+				return;
+			}
+
+			const deltaX = event.clientX - touchStartX;
+			touchStartX = null;
+
+			if (Math.abs(deltaX) < 40) {
+				return;
+			}
+
+			if (deltaX > 0) {
+				showPreviousModalImage();
+				return;
+			}
+
+			showNextModalImage();
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && modalState === "open") {
+				closeProjectImageModal();
+				return;
+			}
+
+			if (event.key === "ArrowLeft" && modalState === "open") {
+				event.preventDefault();
+				showPreviousModalImage();
+				return;
+			}
+
+			if (event.key === "ArrowRight" && modalState === "open") {
+				event.preventDefault();
+				showNextModalImage();
+			}
+		});
+	}
+
+	if (isCarouselReady) {
+		projectCards.forEach((card, index) => {
+			if (!(card instanceof HTMLElement)) {
+				return;
+			}
+
+			card.addEventListener("click", () => {
+				focusCardByIndex(index);
+			});
+
+			card.addEventListener("keydown", (event) => {
+				if (event.key === "Enter" || event.key === " ") {
+					event.preventDefault();
+					focusCardByIndex(index);
+				}
+			});
+		});
+
+		carouselPrevButton?.addEventListener("click", () => {
+			stepCarousel(-1);
+		});
+
+		carouselNextButton?.addEventListener("click", () => {
+			stepCarousel(1);
+		});
+		projectCarouselViewport.addEventListener("keydown", (event) => {
+			if (event.key === "ArrowLeft") {
+				event.preventDefault();
+				stepCarousel(-1);
+				return;
+			}
+
+			if (event.key === "ArrowRight") {
+				event.preventDefault();
+				stepCarousel(1);
+			}
+		});
+
+		window.addEventListener("resize", updateProjectCardDepth);
+		window.setTimeout(updateProjectCardDepth, 30);
 	}
 
 });
