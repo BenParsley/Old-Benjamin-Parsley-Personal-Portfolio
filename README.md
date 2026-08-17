@@ -2,9 +2,11 @@
 
 <img width="1849" height="518" alt="temp" src="https://github.com/user-attachments/assets/38905ecd-5b07-4c85-a572-f61f687ae039" />
 
-This repository contains the source code for my personal portfolio website. You can view the live site at [benparsley.co.uk](https://benparsley.co.uk).
+This repository contains the source code for my personal portfolio website
+**Note:** This is now an archived project and the live site can no longer be viewed. This repository is maintained primarily for archiving and version control purposes. It is a static website consisting of HTML, CSS, and JavaScript.
 
-**Note:** This repository is maintained primarily for archiving and version control purposes. It is a static website consisting of HTML, CSS, and JavaScript.
+The current personal portfolio can be found at 
+https://github.com/BenParsley/Benjamin-Parsley-Personal-Portfolio
 
 ## Tech Stack
 - HTML5
